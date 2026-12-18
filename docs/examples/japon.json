@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "mode": "demo",
+  "label": "Demostración",
+  "asOf": "2026-12-17T17:00:00Z",
+  "source": {
+    "sourceId": "demo:local",
+    "name": "Meridian · Escenario ficticio",
+    "kind": "synthetic"
+  },
+  "places": [
+    {
+      "placeId": "place:jp",
+      "name": "Japón",
+      "cameraTarget": [
+        139.69,
+        35.68
+      ],
+      "scope": "country"
+    }
+  ],
+  "events": [
+    {
+      "eventId": "demo:yen",
+      "revision": 1,
+      "placeId": "place:jp",
+      "occurredAt": "2026-12-17T15:00:00Z",
+      "updatedAt": "2026-12-17T15:00:00Z",
+      "category": "economy",
+      "title": "La referencia del yen",
+      "summary": "El nuevo dato de referencia equivale a 162,00 yenes por euro.",
+      "geometry": null,
+      "sourceId": "demo:local"
+    },
+    {
+      "eventId": "demo:quake",
+      "revision": 1,
+      "placeId": "place:jp",
+      "occurredAt": "2026-12-17T11:00:00Z",
+      "updatedAt": "2026-12-17T11:02:00Z",
+      "category": "earthquake",
+      "title": "Sismo de prueba en Japón",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140,
+          35
+        ]
+      },
+      "magnitude": 5.2,
+      "depthKm": 12,
+      "review": "automatic",
+      "sourceId": "demo:local"
+    },
+    {
+      "eventId": "demo:launch",
+      "revision": 1,
+      "placeId": null,
+      "scheduledAt": "2026-12-18T10:00:00Z",
+      "updatedAt": "2026-12-17T13:00:00Z",
+      "category": "space",
+      "title": "Lanzamiento de prueba previsto",
+      "geometry": null,
+      "sourceId": "demo:local"
+    }
+  ],
+  "instruments": [
+    {
+      "instrumentId": "demo:eur-jpy",
+      "name": "EUR / JPY",
+      "kind": "fx",
+      "unit": "JPY/EUR",
+      "sourceId": "demo:local",
+      "observations": [
+        {
+          "observedOn": "2026-12-16",
+          "value": "160.00"
+        },
+        {
+          "observedOn": "2026-12-17",
+          "value": "162.00"
+        }
+      ]
+    },
+    {
+      "instrumentId": "demo:faro",
+      "name": "Índice Faro",
+      "kind": "index",
+      "unit": "pts",
+      "sourceId": "demo:local",
+      "observations": [
+        {
+          "observedOn": "2026-12-16",
+          "value": "1000"
+        },
+        {
+          "observedOn": "2026-12-17",
+          "value": "995"
+        }
+      ]
+    },
+    {
+      "instrumentId": "demo:nube",
+      "name": "Nube",
+      "kind": "equity",
+      "unit": "EUR",
+      "sourceId": "demo:local",
+      "observations": [
+        {
+          "observedOn": "2026-12-16",
+          "value": "50.00"
+        },
+        {
+          "observedOn": "2026-12-17",
+          "value": "51.00"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "from": "place:jp",
+      "to": "demo:eur-jpy",
+      "kind": "currency",
+      "reason": "Moneda de la región",
+      "evidence": "demo:local",
+      "revision": 1
+    },
+    {
+      "from": "demo:yen",
+      "to": "demo:eur-jpy",
+      "kind": "mentions",
+      "reason": "El comunicado de prueba menciona el par EUR/JPY",
+      "evidence": "demo:yen",
+      "revision": 1
+    }
+  ]
+}
