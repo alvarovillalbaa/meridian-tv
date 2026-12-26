@@ -1,10 +1,10 @@
 # Meridian TV en LG webOS
 
-Last updated: 2026-12-18
+Última actualización · 26 de diciembre de 2026
 
 [Índice](../../README.md) · [Pruebas y criterios de aceptación](../qa.md)
 
-**Estado • Plan de ingeniería.** El primer entregable técnico será una aplicación web empaquetada que arranque desde el menú de LG y permita recorrer Atlas, Pulse y Ticker con el mando. Quedan pendientes la construcción del paquete, su instalación y todas las mediciones en hardware.
+**Estado 0.4.0.** Se ha generado un IPK de desarrollo. Las mediciones de hardware y la instalación en el televisor quedan pendientes. Consulta la [verificación](../verification.md).
 
 ## 1. Identificar el televisor antes de elegir el perfil gráfico
 
@@ -42,11 +42,11 @@ Elegir la [aplicación empaquetada](https://webostv.developer.lge.com/develop/ge
 
 El esquema local `file:` [carece de cookies en webOS](https://webostv.developer.lge.com/develop/specifications/web-api-and-web-engine). Obtener datos por HTTPS a través del servicio de Meridian, sin credenciales de proveedores en el paquete. Comprobar certificados, origen efectivo, CORS y carga de imágenes en el televisor. El origen por sí solo no autentica a un cliente. Si se interrumpe la red, conservar la navegación local, fechar el último dato válido cuando esté permitido y mostrar disponibilidad por fuente. Nunca sustituir datos reales por datos de ejemplo sin indicarlo.
 
-## 5. Ensayo futuro de instalación
+## 5. Ensayo de instalación
 
-Estos pasos requieren una compilación que aún no existe. Los ejemplos usan `./dist/webos`, el alias local `salon` y el identificador de prueba `com.example.meridian`. Sustituirlos por los valores de la compilación.
+Los ejemplos usan `./dist/webos`, el alias local `salon` y el identificador de prueba `com.alvarovillalbaa.meridian`. Sustituirlos por los valores de la compilación.
 
-1. Preparar la carpeta con `index.html`, recursos y [appinfo.json](https://webostv.developer.lge.com/develop/references/appinfo-json) en la raíz. Definir los campos `id`, `version` (por ejemplo `0.1.0`), `title`, `vendor`, `type` (`web`), `main` e `icon` (PNG de 80 × 80). Fijar `resolution` a `1920x1080`, `disableBackHistoryAPI` a `true` y `handlesRelaunch` a `false`.
+1. Preparar la carpeta con `index.html`, recursos y [appinfo.json](https://webostv.developer.lge.com/develop/references/appinfo-json) en la raíz. Definir los campos `id`, `version` (por ejemplo `0.4.0`), `title`, `vendor`, `type` (`web`), `main` e `icon` (PNG de 80 × 80). Fijar `resolution` a `1920x1080`, `disableBackHistoryAPI` a `true` y `handlesRelaunch` a `false`.
 2. Instalar la [CLI unificada de webOS](https://webostv.developer.lge.com/develop/tools/cli-installation) y anotar la versión. Con [Simulator](https://webostv.developer.lge.com/develop/tools/simulator-introduction) 22 instalado, probar el mando virtual antes de llevar el paquete al dispositivo.
 
    ```sh
@@ -62,12 +62,12 @@ Estos pasos requieren una compilación que aún no existe. Los ejemplos usan `./
    ```sh
    ares-novacom --device salon --getkey
    ares-device --system-info --device salon
-   ares-package ./dist/webos
-   ares-install -d salon com.example.meridian_0.1.0_all.ipk
-   ares-launch -d salon com.example.meridian
+   python3 tools/ipk.py --require-ares
+   ares-install -d salon dist/com.alvarovillalbaa.meridian_0.4.0_all.ipk
+   ares-launch -d salon com.alvarovillalbaa.meridian
    ```
 
-5. Medir CPU y memoria con `ares-device -d salon -r -id com.example.meridian -t 3` si la versión lo admite. Para cerrar la prueba usar `ares-launch --device salon --close com.example.meridian`. Si se quiere retirar la instalación de prueba, usar `ares-install --device salon --remove com.example.meridian` tras comprobar el ID y el destino. [Referencia de comandos](https://webostv.developer.lge.com/develop/tools/cli-dev-guide). Registrar versión del paquete, perfil gráfico, modelo, SDK, firmware y resultados. Excluir de las evidencias públicas número de serie, MAC, IP, códigos de emparejamiento y credenciales.
+5. Medir CPU y memoria con `ares-device -d salon -r -id com.alvarovillalbaa.meridian -t 3` si la versión lo admite. Para cerrar la prueba usar `ares-launch --device salon --close com.alvarovillalbaa.meridian`. Si se quiere retirar la instalación de prueba, usar `ares-install --device salon --remove com.alvarovillalbaa.meridian` tras comprobar el ID y el destino. [Referencia de comandos](https://webostv.developer.lge.com/develop/tools/cli-dev-guide). Registrar versión del paquete, perfil gráfico, modelo, SDK, firmware y resultados. Excluir de las evidencias públicas número de serie, MAC, IP, códigos de emparejamiento y credenciales.
 
 **Developer Mode es temporal.** Revisar *Remain Session* y usar *Extend* con conexión antes de que caduque. Al desactivarse el modo, LG elimina las aplicaciones instaladas por esa vía. Una futura distribución por LG Apps requiere un proceso de publicación independiente.
 

@@ -1,0 +1,6 @@
+{
+  "name": "@meridian/feeds",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "tsx local.ts" }
+}

@@ -1,10 +1,10 @@
 # Arquitectura propuesta
 
-Last updated: 2026-12-18
+Última actualización · 26 de diciembre de 2026
 
 [Índice](../README.md) · [Plan de entregas](roadmap.md) · [Datos](data.md) · [Plataforma LG](platform/webos.md)
 
-**Decisión inicial.** Desarrollar una aplicación web empaquetada para LG, con TypeScript, HTML y CSS, un renderizador intercambiable y un servicio de datos a partir de M2. La primera demostración funcionará desconectada. La selección de librerías, el alojamiento y los costes quedan abiertos hasta medir el prototipo.
+**Implementación 0.4.0.** El cliente utiliza TypeScript, Vite, WebGL y Canvas. El servicio incluye SQLite en local y una configuración para Workers y D1. Consulta la [verificación](verification.md).
 
 ## Flujo de datos
 
@@ -14,6 +14,8 @@ flowchart TD
     B["BCE"] --> AB["Adaptador de divisas"]
     AU --> V["Validación y revisiones"]
     AB --> V
+    I["Importación autorizada"] --> R["Permisos, vigencia y revisión editorial"]
+    R --> API
     V --> C["Caché por fuente y permisos"]
     C --> API["Servicio HTTPS"]
     API --> L["Origen conectado"]
@@ -31,9 +33,9 @@ El selector de modo acepta un único origen de hechos y precios por sesión. La 
 
 ## Unidades de implementación
 
-Las siguientes rutas describen la estructura prevista cuando comience el desarrollo.
+El cliente, los módulos compartidos y el servicio se organizan por responsabilidad.
 
-| Pieza prevista | Responsabilidad | Primera comprobación |
+| Pieza | Responsabilidad | Primera comprobación |
 |---|---|---|
 | `apps/tv` | Inicio local, estructura HTML, paneles, estilos, etiquetas y foco visible | Completar el recorrido con teclado y mando sin servidor |
 | `packages/domain` | Identidades, tiempo, valores decimales, vínculos y selección de datos vigentes | Con un reloj fijo, dos órdenes de llegada producen la misma vista |
@@ -51,17 +53,19 @@ Las siguientes rutas describen la estructura prevista cuando comience el desarro
 4. **Degradación.** Quitar efectos, reducir texturas y resolución interna, cambiar a 2D y conservar siempre una lista. Aplicar los [umbrales LG03](qa.md). Tras un descenso de calidad, evitar oscilar de perfil durante la sesión. La vuelta de 2D a 3D tras recuperar el contexto se intenta una sola vez.
 5. **Actividad.** Solo hay un planificador de refresco por fuente y un propietario del audio. Al ocultarse, cancelar solicitudes, animaciones y reproducción. Al volver, revalidar datos antes de habilitar avisos. Si el sistema cerró el proceso, iniciar una sesión nueva.
 
-## Interfaz propuesta del servicio
+## Interfaz del servicio
 
-Las rutas son contratos futuros. No hay un servicio desplegado.
+La versión local implementa fuentes, eventos, series e importaciones con permisos. El piloto remoto sigue sin desplegar.
 
 | Petición | Respuesta prevista | Condiciones |
 |---|---|---|
 | `GET /v1/sources` | Alcance, atribución, capacidades autorizadas y estado por origen | No exponer claves ni términos privados |
 | `GET /v1/events?channel=quakes` | Últimas 24 h, identificadores, revisiones y geometrías | Límite de registros y cursor si se supera. Distinguir cobertura parcial y ausencia de resultados |
 | `GET /v1/events/{id}` | Ficha vigente con enlaces validados o retirada explícita | El cliente detiene la explicación de revisiones anteriores |
-| `GET /v1/series/{id}?days=30` | Metadatos de instrumento y observaciones ordenadas | Admitir ventanas de 7, 30 o 90 días. Diferenciar fecha civil e instante |
-| `GET /v1/stories/{id}` | Guion, subtítulos, duración, referencias y audio opcional | M3. Clave ligada a idioma, revisión y permisos. Invalidar ante corrección |
+| `GET /v1/series/eur-usd?days=30` | Metadatos de instrumento y observaciones ordenadas | Admitir ventanas de 7, 30 o 90 días. Diferenciar fecha civil e instante |
+| `GET /v1/extensions` | Fuentes opcionales, noticias temáticas, fragmentos aprobados, acciones e índices | Comprobar permisos y vencimiento en cada petición. Retirar los datos si falla la comprobación |
+
+La TV compone las plantillas, subtítulos y transcripciones a partir de una revisión concreta. Una corrección interrumpe el segmento. La voz usa únicamente síntesis local en español cuando está disponible y autorizada. El servicio puede adjuntar a un evento una selección de fragmentos literales revisados. El [flujo editorial](../services/feeds/README.md#ensayo-editorial-p09) se ejecuta por separado. Los umbrales, reglas, listas y posiciones ficticias se procesan en la TV.
 
 Empezar con consultas HTTPS condicionales y `ETag`. Una respuesta 304 evita transferir contenido repetido y conserva el reloj de origen. Respetar `Retry-After` ante 429. Un error 503 indica indisponibilidad, una colección vacía válida devuelve 200 y una retirada confirmada puede devolver 410. No equiparar 404 a una retirada confirmada. Mantener el contrato de [caducidad e identidad](data.md) aunque el televisor se quede sin red.
 

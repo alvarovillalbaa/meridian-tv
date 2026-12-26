@@ -1,10 +1,10 @@
 # Plan de entregas
 
-Last updated: 2026-12-18
+Última actualización · 26 de diciembre de 2026
 
 [Índice](../README.md) · [Arquitectura](architecture.md) · [Guía de webOS](platform/webos.md) · [Matriz de pruebas](qa.md)
 
-**Estado inicial.** 32 funcionalidades propuestas. M0 comprueba la plataforma. M1 entrega una demostración que funciona en el salón. M2 es la primera versión útil con datos externos. M3 y M4 son ampliaciones independientes. Las prioridades expresan orden de ejecución y riesgo. Las fechas se decidirán tras medir M0.
+**Estado 0.4.0.** La versión local incorpora los diez bloques funcionales de M3 y los tres experimentos de M4. La [verificación de la versión](verification.md) recoge las pruebas parciales y los límites de cada bloque. Quedan pendientes la aceptación en la LG, el servicio HTTPS desplegado y las fuentes con licencia. La narración asistida requiere un clasificador local y aprobación editorial. La cartera solo admite pruebas ficticias en la demostración.
 
 ## M0 · Resolver el riesgo de hardware
 

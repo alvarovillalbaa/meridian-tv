@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1920,initial-scale=1">
+  <meta name="theme-color" content="#070f1c">
+  <title>Meridian TV</title>
+  <link rel="icon" href="./icon.png">
+  <link rel="stylesheet" href="./tv.css">
+  <script src="./webOSTV.js"></script>
+  <script type="module" src="./src/main.ts"></script>
+</head>
+<body>
+  <div id="tv">
+    <header>
+      <div class="brand">
+        <svg viewBox="-32 -32 64 64" aria-hidden="true">
+          <g transform="rotate(-23)" stroke="currentColor" stroke-width="3.6" fill="none">
+            <circle r="26"/><ellipse rx="11" ry="26"/><path d="M-26 0H26"/>
+          </g>
+        </svg>Meridian
+      </div>
+      <nav id="tabs" aria-label="Secciones"></nav>
+      <button id="mode" data-key="mode"></button>
+    </header>
+    <main>
+      <section id="earth" aria-label="Mapa de la Tierra">
+        <div id="globe" aria-hidden="true"></div>
+        <div id="fallback"></div>
+        <div id="caption"></div>
+      </section>
+      <section id="detail" aria-label="Contenido">
+        <div id="panel"></div>
+      </section>
+    </main>
+    <footer><span class="kicker">Ticker<small>Global</small></span><div id="strip"></div></footer>
+    <div role="status" id="notice"></div>
+  </div>
+</body>
+</html>

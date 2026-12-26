@@ -1,8 +1,8 @@
 # Meridian TV
 
-Last updated: 2026-12-18
+Last updated: 2026-12-26
 
-**Explora la Tierra, sigue lo que ocurre y consulta los mercados desde el sofá.** Meridian TV es un proyecto para televisores LG con webOS. Atlas, Pulse y Ticker comparten un globo, un mando y una ruta de vuelta al lugar que estabas explorando.
+**Explora la Tierra, sigue lo que ocurre y consulta los mercados desde el sofá.** Meridian TV es una aplicación para televisores LG con webOS. Atlas, Pulse y Ticker comparten un globo, un mando y una ruta de vuelta al lugar que estabas explorando.
 
 [Plan de entregas](docs/roadmap.md) · [32 funcionalidades](docs/roadmap.md#índice-de-funcionalidades-y-dependencias) · [Guía de webOS](docs/platform/webos.md) · [Pruebas](docs/qa.md)
 
@@ -10,7 +10,21 @@ Last updated: 2026-12-18
 
 *Maqueta de la interfaz con [datos ficticios](docs/examples/japon.json) y [cartografía de Natural Earth](docs/features/atlas.md#procedencia-cartográfica).*
 
-> **Fase de planificación.** El repositorio contiene el diseño del producto, las especificaciones y el plan de pruebas. Todavía no hay una aplicación instalable, conexiones a proveedores en producción ni pruebas ejecutadas en un televisor.
+**Versión de desarrollo 0.4.0 · M0–M3 y experimentos M4.** La demostración se puede recorrer sin conexión. Para recibir datos en la TV se necesita un servicio HTTPS de Meridian. Las pruebas en una LG física siguen pendientes. Consulta los [resultados y límites de la versión](docs/verification.md).
+
+## Probar la aplicación
+
+Si tienes el ZIP de desarrollo, descomprímelo y abre `dist/webos/index.html` en el navegador. Para compilar desde el código fuente, usa Node.js 22.14 o superior y Python 3.9 o superior desde la raíz.
+
+```sh
+npm install
+npm run build
+open dist/webos/index.html
+```
+
+Al abrir el archivo local se muestra **Atlas** con el foco en **Lugares**. Las flechas mueven el foco, Intro confirma y Esc vuelve un nivel. El mando de LG usa la cruceta, OK y Atrás. En **Vista y capas** se elige globo, mapa plano o lista. La prueba de rendimiento en demostración añade 200 marcadores sintéticos. **Ajustes** permite aumentar el texto, cambiar el contraste y reducir el movimiento. En **Ajustes → Idioma** puedes cambiar los controles a inglés. Los textos de origen y la narración mantienen su idioma. Las preferencias solo se guardan al activar **Recordar en esta TV**.
+
+Para probar datos reales en el Mac, ejecutar `npm run feeds` y `npm run dev` en terminales separadas. Abrir la dirección de Vite. El servidor escucha en `127.0.0.1:8787`. Cada canal tiene una fecha y un estado propios. Desde **Fuentes** se puede volver al escenario ficticio. Una interrupción de red nunca cambia de modo. En una ficha vigente del USGS o la referencia del BCE, abre **Fuente → Mostrar código QR** para consultar el enlace original desde otro dispositivo. El código se genera localmente y se oculta si el enlace deja de estar autorizado. Véase la [guía del servicio y de Cloudflare D1](services/feeds/README.md).
 
 ## Una vuelta por Japón
 
@@ -18,20 +32,49 @@ Elige Japón en **Atlas**. Al abrir «La referencia del yen», **Pulse** conserv
 
 Si abres el sismo del mismo ejemplo, verás su ubicación y magnitud. La ficha omite el enlace al yen porque compartir país y fecha no demuestra una relación financiera.
 
-## Qué está previsto
+## Novedades de 0.4.0
 
-| Componente | Primera experiencia | Ampliaciones |
-|---|---|---|
-| [Atlas · 8 funcionalidades](docs/features/atlas.md) | Girar el globo, buscar un lugar, acercarse y abrir su ficha | Luz diurna y nocturna, capas, recorridos, preguntas e historia |
-| [Pulse · 9 funcionalidades](docs/features/pulse.md) | Filtrar acontecimientos, situarlos y consultar sus fuentes | Sismos, clima, espacio, ciencia, economía, geopolítica y relatos de 30 segundos |
-| [Ticker · 8 funcionalidades](docs/features/ticker.md) | Ver una franja de instrumentos y abrir la serie relacionada | Divisas, gráficos, acciones, índices, seguimiento, avisos y cartera opcional |
-| [Experiencia común · 7 funcionalidades](docs/features/experience.md) | Recorrer las tres vistas con la cruceta, OK y Atrás | Preferencias locales, fuentes, modo ambiental y resumen del día |
+| Dónde empezar | Qué probar |
+|---|---|
+| Atlas → Japón | Guarda el lugar, consulta **Preguntas** y crea una ruta de dos a ocho paradas. En **Lugares y rutas** también puedes recorrer Tokio, Sídney y Auckland. |
+| Atlas → Recorrido automático | Pulsa una flecha para parar. El regreso desde Inicio deja el recorrido en pausa. Ajusta el intervalo y las categorías en Ajustes. |
+| Atlas → Fecha · Archivo | Compara las posiciones de Katrina del 27 y 28 de agosto de 2005. El día 30 sirve para probar una fecha sin datos en este archivo. |
+| Pulse → Filtros | Explora los cinco canales temáticos de prueba. Abre una noticia y pulsa **Entender en 30 s**. La voz es opcional y requiere una voz española local compatible. |
+| Atlas o Pulse → Mi resumen | Revisa la cobertura y duración antes de iniciar. Con OK puedes pausar la pieza. Consulta la transcripción o la fuente y vuelve con Atrás. |
+| Ticker → Mercados | Añade las dos cotizaciones de Nube a **Mi lista**. Prueba a cambiar su orden con las flechas y confirma con OK. |
+| Ajustes → Cartera ficticia | Activa el experimento y pulsa **Mostrar**. Usa cantidades inventadas. La aplicación las elimina de memoria al salir u ocultarse. |
 
-## Por dónde empezar
+En modo conectado, los avisos de temas, lugares y umbrales son voluntarios y requieren datos vigentes en primer plano. Al volver se espera a cada fuente por separado. Los umbrales duran una sesión. Los canales temáticos, las acciones y los índices reales requieren una importación autorizada. El [ensayo de narración asistida](services/feeds/README.md#ensayo-editorial-p09) requiere un programa local elegido por el operador y revisión editorial. Viene desactivado.
 
-1. **[Probar el televisor](docs/platform/webos.md).** Tomar como referencia la familia LG UQ80 con webOS 22. Confirmar versión instalada, mando y capacidades gráficas. Comparar el globo 3D con un mapa 2D y conservar una lista accesible en ambos.
-2. **[Construir la demostración local](docs/roadmap.md).** Reproducir la historia de Japón sin conexión. Validar el foco, el regreso y la lectura desde el sofá.
-3. **[Conectar dos fuentes](docs/data.md).** Empezar por los sismos publicados por USGS y el cambio diario EUR/USD del BCE. Cada fuente conserva su fecha y su estado de actualización.
-4. **[Medir la experiencia](docs/qa.md).** Ejecutar los casos de plataforma y de producto antes de ampliar cobertura, contratar datos o activar narración.
+## Construir e instalar el IPK
 
-La [arquitectura propuesta](docs/architecture.md) separa el renderizado del globo, la navegación y los datos. El [índice de dependencias](docs/roadmap.md#índice-de-funcionalidades-y-dependencias) permite elegir una funcionalidad, localizar sus criterios de aceptación y encontrar las pruebas correspondientes.
+```sh
+npx ares-config --profile tv
+npm run build
+python3 tools/ipk.py --require-ares
+python3 tools/ipk.py --verify dist/com.alvarovillalbaa.meridian_0.4.0_all.ipk
+```
+
+El paquete incluye cartografía de Natural Earth, catálogo local, escenario de Japón, estilos, scripts y webOSTV.js. Para iniciar en modo conectado, definir `MERIDIAN_API` con el origen HTTPS sin barra final antes de compilar. También se puede introducir el dominio de un servicio Meridian de confianza en **Ajustes → Servidor HTTPS** para la sesión. El paquete de demostración no requiere una dirección.
+
+Tras configurar Developer Mode y verificar el equipo según la [guía de LG](docs/platform/webos.md), sustituir `salon` por el alias local del televisor.
+
+```sh
+ares-install -d salon dist/com.alvarovillalbaa.meridian_0.4.0_all.ipk
+ares-launch -d salon com.alvarovillalbaa.meridian
+```
+
+Para repetir la compilación local sin npm en un Mac con JavaScriptCore, usar `python3 -B tools/mac_build.py`. Este método usa [TypeScript 5.6.3](https://github.com/microsoft/TypeScript/blob/v5.6.3/lib/typescript.js) en `.cache/typescript-5.6.3.js`, comprueba su SHA-256 y empaqueta con Python. Si está instalado [webostvjs 1.2.13](https://github.com/hcodes/webostvjs), incluye también la biblioteca y su licencia. Sin ella usa el puente de desarrollo para Atrás. Verificar el paquete con el televisor antes de distribuirlo.
+
+## Comprobar cambios
+
+```sh
+npm run typecheck
+npm test
+python3 -B -m unittest discover -s tools
+npm run build
+npx playwright install chromium
+npm run e2e
+```
+
+El flujo de GitHub Actions prepara pruebas en macOS, capturas de Playwright en `test-results/screens` y un IPK con la CLI de LG. El [plan de entregas](docs/roadmap.md) conserva los criterios de aceptación. Las [especificaciones de producto](docs/features/experience.md) y el [contrato de datos](docs/data.md) describen el comportamiento esperado.

@@ -1,10 +1,10 @@
 # Cómo validar Meridian TV
 
-Last updated: 2026-12-18
+Última actualización · 26 de diciembre de 2026
 
 [Índice](../README.md) · [Plan de entregas](roadmap.md) · [Preparar la LG y el paquete](platform/webos.md)
 
-**Estado inicial • Todo pendiente.** Las metas y los resultados esperados de este documento son propuestas. No hay mediciones de televisor, resultados de ejecución ni certificación de compatibilidad. La matriz cubre los 32 requisitos de [experiencia](features/experience.md), [Atlas](features/atlas.md), [Pulse](features/pulse.md) y [Ticker](features/ticker.md).
+**Estado 0.4.0.** Los [resultados por entorno](verification.md) distinguen pruebas parciales de la aceptación en hardware. La matriz cubre los 32 requisitos del plan original. Los [escenarios de navegador](../tests/scenarios) usan la versión compilada en `dist/webos`. Las pruebas de cartera desactivan capturas, vídeo y trazas.
 
 ## M0 · Ensayo de capacidad en LG
 

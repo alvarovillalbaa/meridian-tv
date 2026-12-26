@@ -1,0 +1,7 @@
+.wrangler/
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+.dev.vars
+wrangler.pilot.toml

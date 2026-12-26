@@ -1,0 +1,28 @@
+{
+  "name": "meridian-tv",
+  "private": true,
+  "version": "0.4.0",
+  "type": "module",
+  "workspaces": ["apps/tv", "services/feeds"],
+  "engines": { "node": ">=22.14" },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "feeds": "tsx services/feeds/local.ts",
+    "draft:stories": "tsx services/feeds/draft-cli.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "vite build",
+    "ipk": "npm run build && python3 tools/ipk.py",
+    "e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.56.1",
+    "@types/node": "22.15.30",
+    "@webos-tools/cli": "3.2.6",
+    "tsx": "4.20.6",
+    "typescript": "5.9.3",
+    "vite": "6.4.3",
+    "vitest": "3.2.6",
+    "webostvjs": "1.2.13"
+  }
+}
